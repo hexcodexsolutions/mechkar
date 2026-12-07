@@ -58,16 +58,6 @@ firestore.rules       Regras de segurança do banco de dados
 firebase.json         Configuração do Firebase Hosting
 ```
 
-## Como rodar localmente
-
-O site precisa ser servido por HTTP (abrir o arquivo direto pelo `file://` não funciona por causa dos módulos JavaScript):
-
-```
-python -m http.server 8765
-```
-
-Depois, abra http://localhost:8765 no navegador.
-
 ## Segurança
 
 - A configuração em `js/firebase-config.js` é pública por natureza: quem protege os dados são as regras do Firestore (`firestore.rules`).
