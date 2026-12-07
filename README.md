@@ -5,7 +5,7 @@ Catálogo de peças automotivas com foco em carros Volkswagen: identificação d
 O MechKar é um produto da **Hex Codex**, desenvolvido como Trabalho de Conclusão de Curso (TCC) na ETEC de Heliópolis, Arq. Ruy Ohtake, em São Paulo (2026).
 
 - **Sistema publicado:** https://mechkar-sys.web.app
-- **Site da empresa:** https://nicolasdavimourasousa-hue.github.io/Mechkar-Systems/
+- **Site da empresa:** hex-codex-solutions.vercel.app
 
 ## Equipe
 
