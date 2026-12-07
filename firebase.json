@@ -1,0 +1,45 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "serviceAccountKey.json",
+      "**/*.key.json",
+      "package.json",
+      "package-lock.json",
+      "*.md",
+      "*.csv",
+      "enviar-imagens.js",
+      "enviar-imagens-cloudinary.js",
+      "firestore.rules",
+      "imagens-pecas/**",
+      "python/**",
+      "js/migrar-pecas.js",
+      "js/pecas.json",
+      "js/fichas-veiculos.json",
+      "js/fotos-veiculos.json",
+      "js/migrar-fichas.js",
+      "js/definir-admin.js",
+      "**/LEIA-ME.txt",
+      "**/desktop.ini",
+      ".claude/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|css|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

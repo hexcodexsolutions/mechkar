@@ -1,0 +1,142 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Verifica se o usuário está autenticado.
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    // Permissão administrativa: credencial "admin" na conta (dada pelo script
+    // js/definir-admin.js) OU um documento em admins/<uid> (criado pelo script ou
+    // por outro administrador ao aprovar um pedido de acesso no painel).
+    function administrador() {
+      return autenticado()
+        && (request.auth.token.get('admin', false) == true
+            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // Pedido de acesso gravado pela própria pessoa (sempre como "pendente").
+    function pedidoValido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nome', 'email', 'verificado', 'motivo', 'status', 'criadoEm'])
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 60
+        && d.email == request.auth.token.get('email', '')
+        && d.verificado == (request.auth.token.get('email_verified', false) == true)
+        && d.motivo is string && d.motivo.size() <= 500
+        && d.status == 'pendente'
+        && d.criadoEm == request.time;
+    }
+
+    // Decisão do administrador sobre um pedido: só muda status e quem/quando decidiu.
+    function decisaoValida() {
+      let d = request.resource.data;
+      return d.diff(resource.data).affectedKeys().hasOnly(['status', 'decididoPor', 'decididoEm'])
+        && d.status in ['aprovado', 'recusado']
+        && d.decididoPor == request.auth.token.get('email', '')
+        && d.decididoEm == request.time;
+    }
+
+    // Validação dos dados que o próprio usuário grava no seu documento.
+    // Os campos "bloqueado" e "admin" nunca podem ser gravados pelo usuário.
+    function valido() {
+      let d = request.resource.data;
+
+      return d.keys().hasOnly(['nome', 'email', 'fav', 'his', 'rs'])
+        && d.nome is string
+        && d.nome.size() <= 60
+        && d.email is string
+        && d.fav is list
+        && d.fav.size() <= 500
+        && d.his is list
+        && d.his.size() <= 20
+        && d.rs is list
+        && d.rs.size() <= 5;
+    }
+
+    // Alterações que o administrador pode fazer no documento de um usuário.
+    function alteracaoDeAdmin() {
+      let d = request.resource.data;
+      return d.diff(resource.data).affectedKeys().hasOnly(['nome', 'fav', 'his', 'rs', 'bloqueado'])
+        && d.nome is string
+        && d.nome.size() <= 60
+        && (!('bloqueado' in d) || d.bloqueado is bool);
+    }
+
+    // Peças
+    match /parts/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Veículos
+    match /vehicles/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Motores
+    match /engines/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Compatibilidades
+    match /compatibilities/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Compatibilidades genéricas
+    match /genericCompatibilities/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Fotos de categoria (id = nome da categoria, ex.: filtro-oleo; fotoId = imagem no Cloudinary)
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if administrador();
+    }
+
+    // Dados dos usuários
+    match /users/{uid} {
+
+      allow read: if (autenticado() && request.auth.uid == uid)
+        || administrador();
+
+      allow create: if (autenticado() && request.auth.uid == uid && valido())
+        || administrador();
+
+      allow update: if (autenticado() && request.auth.uid == uid && valido())
+        || (administrador() && alteracaoDeAdmin());
+
+      allow delete: if administrador();
+    }
+
+    // Lista de administradores. Um documento aqui já dá acesso ao painel.
+    // Criada pelo script js/definir-admin.js ou por um administrador ao aprovar um pedido.
+    // A pessoa pode ler o próprio documento (o painel confere se ela é admin).
+    // Ninguém remove o próprio acesso pelo painel, para não ficar sem administrador.
+    match /admins/{uid} {
+      allow read: if (autenticado() && request.auth.uid == uid) || administrador();
+      allow create: if administrador()
+        && request.resource.data.keys().hasOnly(['email', 'desde', 'aprovadoPor'])
+        && request.resource.data.email is string
+        && request.resource.data.desde == request.time
+        && request.resource.data.aprovadoPor == request.auth.token.get('email', '');
+      allow update: if false;
+      allow delete: if administrador() && request.auth.uid != uid;
+    }
+
+    // Pedidos de acesso ao painel (id = uid de quem pediu).
+    match /pedidosAdmin/{uid} {
+      allow read: if (autenticado() && request.auth.uid == uid) || administrador();
+      allow create: if autenticado() && request.auth.uid == uid && pedidoValido();
+      allow update: if (autenticado() && request.auth.uid == uid && pedidoValido())
+        || (administrador() && decisaoValida());
+      allow delete: if administrador();
+    }
+  }
+}

@@ -1,0 +1,27 @@
+/* MechKar — tela de carregamento (site e painel admin).
+   Fica por cima de tudo até a página desenhar a primeira tela; quem controla é js/boot.js. */
+#boot{--bb:#f3f5f8;--bt:#111;--bt2:#5b6270;--ba:#0b63d1;--btr:#d9dee6;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% 40%,color-mix(in srgb,var(--ba) 10%,var(--bb)),var(--bb));color:var(--bt);transition:opacity .45s ease,visibility .45s ease}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #boot{--bb:#121417;--bt:#eee;--bt2:#9aa1ad;--ba:#4b95ff;--btr:#2a2e35}}
+:root[data-theme="dark"] #boot{--bb:#121417;--bt:#eee;--bt2:#9aa1ad;--ba:#4b95ff;--btr:#2a2e35}
+#boot.fora{opacity:0;visibility:hidden}
+#boot .bx{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;text-align:center;animation:bootIn .6s cubic-bezier(.2,.8,.2,1) both}
+#boot .mk{position:relative;width:150px;height:150px;display:grid;place-items:center}
+#boot .mk img{width:76px;height:76px;position:relative;z-index:2;animation:bootPulse 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--ba) 45%,transparent))}
+#boot .g{position:absolute;color:var(--ba)}
+#boot .g1{width:150px;height:150px;inset:0;opacity:.11;animation:bootSpin 9s linear infinite}
+#boot .g2{width:54px;height:54px;right:-14px;bottom:4px;opacity:.55;animation:bootSpin 3s linear infinite reverse}
+#boot .g3{width:36px;height:36px;left:-6px;top:8px;opacity:.4;animation:bootSpin 2.2s linear infinite}
+#boot h1{margin:0;font:800 clamp(30px,6vw,42px)/1 'Montserrat','Inter',system-ui,sans-serif;letter-spacing:-.5px;display:flex;align-items:baseline}
+#boot h1 b{color:var(--ba);font-weight:800}
+#boot h1 small{margin-left:10px;font:700 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bt2);border:1.5px solid currentColor;border-radius:6px;padding:5px 7px;align-self:center}
+#boot .bar{width:min(240px,64vw);height:6px;border-radius:99px;background:var(--btr);overflow:hidden;position:relative}
+#boot .bar i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,var(--ba),transparent);animation:bootBar 1.3s ease-in-out infinite}
+#boot p{margin:0;font:500 14px 'Inter',system-ui,sans-serif;color:var(--bt2);min-height:1.4em}
+#boot button{font:600 14px 'Inter',system-ui,sans-serif;border:0;border-radius:10px;padding:9px 16px;background:var(--ba);color:#fff;cursor:pointer}
+#boot.falhou .bar,#boot.falhou .g{animation-play-state:paused}
+#boot.falhou .bar i{opacity:0}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@keyframes bootPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bootBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes bootIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){#boot *{animation-duration:0s!important;animation-iteration-count:1!important}#boot .bar i{width:100%;transform:none;opacity:.6}}

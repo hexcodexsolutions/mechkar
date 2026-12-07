@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MechKar</title>
+<link rel="icon" type="image/png" href="./assets/images/logo.png?v=6">
+<link rel="apple-touch-icon" href="./assets/images/logo.png?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=38">
+<link rel="stylesheet" href="css/efeitos.css">
+<link rel="stylesheet" href="css/extras.css?v=34">
+<script>document.documentElement.dataset.theme='light'</script>
+<script>try{var a=JSON.parse(localStorage.getItem('mk_a11y'))||{};for(var k in a)if(a[k]&&!(k==='texto'&&a[k]==='100'))document.documentElement.setAttribute('data-a11y-'+k,a[k])}catch(e){}</script>
+<link rel="stylesheet" href="css/acessibilidade.css?v=8">
+<link rel="stylesheet" href="css/boot.css?v=2">
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite" aria-label="Carregando o MechKar" data-alvo="root" data-frases="Ligando o motor…|Carregando o catálogo de peças…|Conferindo compatibilidades…|Quase pronto…">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="bootGear" fill="currentColor" fill-rule="evenodd" d="M43.4 2h13.2l2.2 12.3a37 37 0 0 1 9.5 3.9l10.2-7.2 9.3 9.3-7.2 10.2a37 37 0 0 1 3.9 9.5L98 42.2v13.2l-12.3 2.2a37 37 0 0 1-3.9 9.5l7.2 10.2-9.3 9.3-10.2-7.2a37 37 0 0 1-9.5 3.9L57.8 98H44.6l-2.2-12.3a37 37 0 0 1-9.5-3.9l-10.2 7.2-9.3-9.3 7.2-10.2a37 37 0 0 1-3.9-9.5L2 57.8V44.6l12.3-2.2a37 37 0 0 1 3.9-9.5L11 22.7l9.3-9.3 10.2 7.2a37 37 0 0 1 9.5-3.9zM50 32a18 18 0 1 0 0 36 18 18 0 0 0 0-36z"/></defs></svg>
+  <div class="bx">
+    <div class="mk">
+      <svg class="g g1" viewBox="0 0 100 100" aria-hidden="true"><use href="#bootGear"/></svg>
+      <svg class="g g2" viewBox="0 0 100 100" aria-hidden="true"><use href="#bootGear"/></svg>
+      <svg class="g g3" viewBox="0 0 100 100" aria-hidden="true"><use href="#bootGear"/></svg>
+      <img src="./assets/images/logo.png?v=6" alt="">
+    </div>
+    <h1>Mech<b>Kar</b></h1>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p data-msg>Ligando o motor…</p>
+  </div>
+</div>
+<div id="root"></div>
+<script src="js/boot.js?v=2"></script>
+<script src="js/acessibilidade.js?v=4" defer></script>
+<dialog id="dlg"></dialog>
+<dialog id="drawer" class="drawer" aria-label="Menu"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="js/dados.js?v=31"></script>
+<script src="js/utilitarios.js?v=16"></script>
+<script src="js/componentes.js?v=39"></script>
+<script src="js/vcard-busca.js?v=24"></script>
+<script src="js/telas.js?v=26"></script>
+<script src="js/veiculos.js?v=31"></script>
+<script src="js/rotas.js?v=24"></script>
+<script src="js/legal.js?v=20"></script>
+<script src="js/eventos.js?v=24"></script>
+<script src="js/efeitos.js?v=16"></script>
+<script src="js/main.js?v=17"></script>
+<script type="module" src="js/firebase.js?v=33"></script>
+<script>
+if(typeof route!=='function'){document.body.innerHTML='<div style="font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:12vh auto;padding:24px"><h1 style="font-size:22px;margin:0 0 12px">Faltam arquivos do MechKar</h1><p>Esta página precisa das pastas <b>css</b>, <b>js</b> e <b>assets</b> ao lado do <b>index.html</b>.</p><p>Se você abriu de dentro do .zip, feche, clique com o botão direito no zip e escolha <b>Extrair tudo</b>. Depois abra o <b>index.html</b> da pasta extraída.</p></div>'}
+</script>
+<script>
+(function(){var last='';
+addEventListener('error',function(e){last=e.message||''});
+addEventListener('unhandledrejection',function(e){last=(e.reason&&e.reason.message)||String(e.reason)});
+setTimeout(function(){if(window.__mkReady)return;
+document.getElementById('root').innerHTML='<div style="font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:10vh auto;padding:24px"><h1 style="font-size:22px;margin:0 0 12px">O MechKar não conseguiu iniciar</h1><p>A aplicação não concluiu a inicialização em 8 segundos. Verifique:</p><ul><li>se <b>js/firebase-config.js</b> está preenchido corretamente (aspas, vírgulas e a linha <code>export const firebaseConfig</code>);</li><li>se há internet e nada bloqueando <b>gstatic.com</b>;</li><li>se o <b>Firestore</b> foi criado no console do Firebase.</li></ul>'+(last?'<p style="color:#b00"><b>Erro:</b> '+last.replace(/</g,'&lt;')+'</p>':'')+'<p>Detalhes: aperte F12 e abra a aba Console.</p></div>'},8000)})();
+</script>
+</body>
+</html>

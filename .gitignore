@@ -1,0 +1,15 @@
+# Dependências (reinstale com: npm install)
+node_modules/
+
+# Caches e configurações locais
+.firebase/
+.claude/
+desktop.ini
+Thumbs.db
+*.log
+
+# Credenciais: NUNCA versionar
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
